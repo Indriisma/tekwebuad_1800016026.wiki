@@ -51,8 +51,38 @@ Setelah kita menambahkan menu pada list, kita tambahkan kode HTML pada file **ap
 
 15. Kemudian tambahkan pada **app.component.html** seperti gambar dibawah ini.
 
-16. Selanjutnya membuat Dialog Penambahan Alamat dengan menggunakan MatDialog untuk menambahkan data baru.
+16. Selanjutnya membuat Dialog Penambahan Alamat, Seperti gambar dibawah.
 
-17. 
- 
+17. Untuk menambahkan dialog, pertama tambahkan modul MatDialog, MatFormField, dan MatInput pada **app.module.ts**.
+
+18. Kemudian membuat component baru untuk membuat desain dialog, melalui terminal yaitu **ng generate component tambah-alamat**
+
+19. Jika sudah membuat component baru dan mengarah pada project angular akan membuat beberapa file secara otomatis seperti gambar berikut.
+
+20. Kemudian masukan kode baru ini pada **app.module.ts**
+
+21. Karena komponen baru tersebut akan ditampilkan sebagai Dialog maka kita perlu menambahkan komponen di atribut EntryComponents yang ada pada **app.module.ts**.
+ @NgModule({
+ ...
+ entryComponents:[
+    TambahAlamatComponent
+  ]
+  ...
+  })
+
+22. Selanjutnya membuat desain HTML untuk menambahkan alamat baru pada file **tambah-alamat/tambah-alamat.component.html**.
+
+23. Menambahkan perintah untuk menampilkan dialog dengan cara menambahkan kode pada **file app.component.ts**. Perintah ini untuk memanggil halaman TambahAlamatComponent yang akan ditampilkan dalam dialog.
+
+24. 
+
+
+
+
+
+
+
+
+
+
 
