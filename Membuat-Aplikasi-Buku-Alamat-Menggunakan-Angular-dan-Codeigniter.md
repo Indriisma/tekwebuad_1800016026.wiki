@@ -74,8 +74,46 @@ Setelah kita menambahkan menu pada list, kita tambahkan kode HTML pada file **ap
 
 23. Menambahkan perintah untuk menampilkan dialog dengan cara menambahkan kode pada **file app.component.ts**. Perintah ini untuk memanggil halaman TambahAlamatComponent yang akan ditampilkan dalam dialog.
 
-24. 
+24. Dan menambahkan trigger pada tombol TAMBAH ALAMAT yang ada pada Toolbar. Tombol tersebut digunakan untuk memanggil fungsi buatAlamat() yang sudah dibuat pada proses sebelumnya. kemudian tambahkan perintah (click)="tambahAlamat()" pada file **app.component.html**.
 
+25. Selanjutnya membuat Dialog Detail Alamat yang akan digunakan untuk menampilkan data alamat secara detail. Seperti gambar berikut.
+
+26. Pertama buat komponen baru dengan menuliskan perintah **ng generate component detail-alamat** ini pada terminal.
+
+27. Kedua tambahkan kode HTML dibawah ini pada **detail-alamat.component.html**.
+
+28. Ketiga tambahkan komponen DetailAlamatComponent pada EntryComponents dalam file **app.module.ts**. Dan menambahkan komponen DetailAlamatComponent pada **app.component.ts** dengan membuat fungsi untuk membuka dialog.
+
+29. Kemudian panggil fungsi detailAlamat() melalui tombol DETAIL pada list menu berikut :
+ <mat-menu #menu="matMenu">
+            <button mat-menu-item (click)="detailAlamat()">Detail</button>
+            <button mat-menu-item>Edit</button>
+            <button mat-menu-item>Delete</button>
+ </mat-menu>
+
+30. Selanjutnya membuat Dialog Konfirmasi Hapus Data dimana fungsi Konfirmasi ini diperlukan ketika pengguna akan menghapus data.
+
+31. Pertama membuat komponen dialog-konfirmasi menggunakan perintah ** ng g c dialog-konfirmasi** yang mana perintah ini adalah shortcut untuk membuat komponen baru pada Angular.
+
+32. Kedua, menambahkan DialogKonfirmasiComponent di atribut entryComponents pada file **app.module.ts**. dan import komponen DialogKonfirmasiComponent di **app.component.ts** dengan menambahkan fungsi untuk menampilkan dialog.
+
+33. Ketiga, menambahkan kode HTML pada file dialog-konfirmasi/dialog-konfirmasi.html.
+
+34. Keempat, menambahkan fungsi **konfirmasi()** pada **dialog-konfirmasi/dialog-konfirmasi.ts** untuk memberikan nilai true saat pengguna menekan tombol Ya, Hapus!.
+...
+ import { MatDialogRef} from '@angular/material/dialog';
+ .
+ .
+ .
+ konfirmasi()
+  {
+    	this.dialogRef.close(true);
+  }
+Kondisional if(result == 'true') pada tahap ini adalah untuk mengeksekusi jika pengguna menyetujui konfirmasi penghapusan. Buka console (Ctrl+Shift+i) pada browser untuk memastikan bahwa semua berjalan benar.
+
+35. Selanjutnya membuat Dialog Edit Data. Dialog Edit Data prinsipnya sama dengan membuat dialog data baru, oleh sebab itu kita akan memanfaatkan desain UI membuat data baru untuk keperluan edit data.
+
+36. 
 
 
 
