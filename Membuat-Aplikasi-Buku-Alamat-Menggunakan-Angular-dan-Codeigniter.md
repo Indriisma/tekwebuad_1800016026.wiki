@@ -15,31 +15,44 @@
 - app.component.spec.ts
 - app.component.ts untuk menuliskan perintah-perintah program termasuk algoritma.
 - app.module.ts file utama aplikasi untuk mengatur library-libary yang digunakan termasuk mengatur routing dan component yang digunakan.
+
 5. Selanjutnya kita akan memasang Template. Masukkan perintah **ng add @angular/material** .
-6. Memasukkan modul komponen Material Desain kedalam modul app.module.ts di file app.module.ts.
+
+6. Memasukkan modul komponen Material Desain kedalam app.module.ts di file **app.module.ts**.
+
 7. Kemudian memasukkan komponen desain pada **app.component.html** . Berikut perintahnya : 
 <mat-toolbar color="primary">
   Aplikasi Buku Alamat
 </mat-toolbar>
 ![](img/md_component_toolbar.png)
 Ini gambar tampilan runnya.
+
 8. Selanjutnya membuat Desain User Interface (UI). Tampilan desainnya ada tambah alamat, detail, edit, dan hapus.
 Tambah Alamat untuk membuat alamat baru kemudian sistem membuka dialog yang berisi formulir data alamat.
 Menu detail untuk membuka dialog detail alamat, menu Edit untuk membuka dialog edit data, dan menu delete untuk membuka dialog konfirmasi penghapusan data. Pertama,kita akan tambahkan tombol Buat Alamat yang diletakkan pada sisi kanan Toolbar dengan menambahkan CSS pada file **app.component.css**.
 .spacer {
 	flex-grow: 1;
 }
+
 9. Kemudian menambahkan komponen Button pada **app.module.ts**. 
+
 10. Dan button pada **app.component.html** didalam Toolbar
+
 11. Selanjutnya Membuat Card Daftar Alamat. Adapun komponen yang digunakan adalah Card, List, Icon, dan Button. Pertama memasukkan komponen Card, List, dan Icon kedalam **app.module.ts**
+
 12. Membuat desain card pada **app.component.html**. Kemudian kita mencari gambar lalu simpan di folder src/assets dengan diberi nama avatar.png supaya gambar tersebut muncul sebagai avatar pada list yang akan dibuat.
+
 13. Kemudian menambahkan CSS pada **app.component.css**. CSS .container akan membuat tampilan card yang memiliki batas 100px di kanan dan kiri serta batas 50px di atas dan bawah. Perintah yang dimasukkan ke **app.component.css** yaitu .container{
 padding: 50px 100px 50px 100px;
 }
+
 14. Selanjutnya membuat List menu. List menu merupakan komponen Material Desain untuk menampilkan daftar menu dalam tampilan popup yang muncul setelah tombol ditekan. Yang terdiri dari : DETAIL, EDIT, dan DELETE. 
 Setelah kita menambahkan menu pada list, kita tambahkan kode HTML pada file **app.component.html** dengan menambahkan kode pada **app.module.ts**.
+
 15. Kemudian tambahkan pada **app.component.html** seperti gambar dibawah ini.
+
 16. Selanjutnya membuat Dialog Penambahan Alamat dengan menggunakan MatDialog untuk menambahkan data baru.
 
+17. 
  
 
