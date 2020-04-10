@@ -113,10 +113,34 @@ Kondisional if(result == 'true') pada tahap ini adalah untuk mengeksekusi jika p
 
 35. Selanjutnya membuat Dialog Edit Data. Dialog Edit Data prinsipnya sama dengan membuat dialog data baru, oleh sebab itu kita akan memanfaatkan desain UI membuat data baru untuk keperluan edit data.
 
-36. 
+36. Kemudian kita melakukan komunikasi Angular dengan server, dimana angular merupakan framework yang berorientasi pada perangkat klien seperti browser. Dan kita membuat koneksi sederhana antara aplikasi Angular dengan server yang akan kita buat menggunakan PHP.
 
+37. Kemudian kita membuat API menggunakan Codeigniter, API sendiri digunakan untuk media komunikasi antara aplikasi angular dengan database . Disini kita menggunakan bantuan aplikasi XAMPP agar membantu membuat web service lebih mudah. Karena Angular tidak dapat berkomunikasi secara langsung dengan SQL database yang ada pada server. API ini bertugas untuk mengambil, menyimpan, memperbarui, atau menghapus data dari database jika ada permintaan dari aplikasi angular kemudian memberikan respon kepada aplikasi Angular tentang permintaan yang dikirim.
 
+38. Selanjutnya Unduh file dari repositori github **https://github.com/faridsurya/restapi_codeigniter3**. Ekstraksi file aplikasi lalu pindahkan pada folder htdocs di XAMPP. Ubah nama folder tersebut menjadi rest-api. seperti gambar dibawah.
 
+39. Dan mengatur koneksi HTTP Angular agar terhubung dengan API Codeigniter yaitu Pertama memasang modul HTTP pada **app.module.ts**.
+
+40. Kedua membuat **api.service.ts** dengan menjalankan perintah **ng g service api**. Perintah tersebut akan menciptakan dua file yaitu **api.service.spec.ts** dan **api.service.ts**.
+
+41. Ketiga tuliskan kode dibawah ini ke file ** api.service.ts**.
+
+42. Keempat membuat fungsi pada **api.service.ts**. dengan kode ini 
+ ...
+  export class ApiService {
+  constructor(private http: HttpClient) { }
+  apiUrl:any='http://localhost/rest-api/index.php/api/';
+  status()
+  {
+      return this.http.get(this.apiUrl+'status');
+  }
+  }
+
+43. Kelima memanggil data pada server melalui komponen **app.component.ts**. Dan tambahkan kode berikut ini pada file **app.component.ts**. 
+
+Terdapat tiga bagian kode yang harus ditambahkan pada file **app.component.ts**. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan dan akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api . Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
+
+44. Jalankan aplikasi Angular dan periksa halaman console pada browser. 
 
 
 
