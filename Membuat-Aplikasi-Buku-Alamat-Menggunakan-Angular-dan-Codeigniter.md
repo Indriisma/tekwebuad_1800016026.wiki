@@ -6,8 +6,11 @@
 
 **Langkah-langkah pembuatan aplikasi Buku Alamat**
 1. Membuat project baru Angular dilakukan dengan menggunakan command line (cmd) NodeJs jika menggunakan Windows atau aplikasi Terminal jika menggunakan Linux dengan memasukkan perintah **ng new buku-alamat** . Perintah ng new buku-alamat akan menghasilkan folder baru yang bernama buku-alamat.
+
 2. Setelah terminal masuk kedalam folder aplikasi Angular masukkan perintah **ng serve**.
+
 3. Kemudian proses ini akan berhasil jika muncul informasi Compiled successfully. Lalu buka browser dan arahkan ke alamat localhost:4200. Dimana sistem Angular membuat server portable yang dapat diakses pada alamat domain localhost dengan port 4200.
+
 4. Setelah membuat project baru di angular kita membangun aplikasi Buku Alamat. Sebelumnya ini adalah struktur file pada Angular. File utama pengembangan ada pada folder app. Folder tersebut berisi beberapa file diantaranya:
 - app-routing-module.ts untuk mengatur navigasi.
 - app.component.css untuk membuat style desain user interface
@@ -138,13 +141,91 @@ Kondisional if(result == 'true') pada tahap ini adalah untuk mengeksekusi jika p
 
 43. Kelima memanggil data pada server melalui komponen **app.component.ts**. Dan tambahkan kode berikut ini pada file **app.component.ts**. 
 
-Terdapat tiga bagian kode yang harus ditambahkan pada file **app.component.ts**. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan dan akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api . Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
+Terdapat 3 bagian kode yang harus ditambahkan pada file **app.component.ts**. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan dan akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api . Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
 
-44. Jalankan aplikasi Angular dan periksa halaman console pada browser. 
+44. Jalankan aplikasi Angular dan periksa halaman console pada browser.
 
+45. Gambar dibawah menunukkan bahwa permintaan data dari aplikasi Angular sudah berjalan dengan baik.
 
+46. Kemudian menampilkan Data Server. Pertama kita menyediakan data pada API dan membuat Mysql database, sebelumnya buka aplikasi **Phpmyadmin** melalui browser dengan alamat **localhost/phpmyadmin**. Buatlah database baru dengan nama **buku_alamat**.
 
+47. Buka file pada application/config/database.php dan isikan buku_alamat pada atribut database sesuai dengan nama database yang sudah kita buat.
 
+48. Kemudian buka file **application/controllers/Api.php** yang ada pada aplikasi API Codeigniter.
 
+49. Selanjutnya menampilkan Data pada Aplikasi Angular, pertama update file **api.service.ts**.
 
+50. Kedua, Update file **app.component.ts**.
+ //Sebelum
+  getData()
+  {
+    this.api.status().subscribe(res=>{
+      console.log(res);
+    })
+  }
+ //ganti menjadi
+  dataAlamat:any=[];
+  getData()
+  {
+    this.api.baca().subscribe(res=>{
+      this.dataAlamat=res;
+    })
+  }
+ 
+51. Gambar di bawah adalah respon data yang dihasilkan oleh fungsi **getData()**.
 
+52. Ketiga, update file **app.component.html**. Terdapat kode *ngFor="let item of dataAlamat" yang ada pada tag list-item akan melakukan perulangan sepanjang data dataAlamat yang merupakan hasil dari pembacaan data pada server.
+
+53. Gambar dibawah merupakan contoh tampilan yang berhasil diambil dari server. 
+
+54. Selanjutnya menambahkan Data Baru, pertama buka kembali file **api.service.ts**.
+
+Terdapat fungsi simpan(data)yang akan mengirimkan data ke server dengan metode POST. Data tersebut akan diterima oleh aplikasi API Codeigniter melalui fungsi data_post() pada Class **Api.php**.
+
+55. Kedua, buka file **tambah-alamat.component.ts** dan ApiService digunakan untuk mengakses service yang menghubungkan aplikasi Angular dengan API Codeigniter yang terapat pada server 
+
+56. Kemudian buka **file tambah-alamat.component.html**.
+
+57. Selanjutnya menambahkan modul Form pada **app.module.ts**.
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+...
+.
+.
+.
+@NgModule({
+  ...
+  imports: [
+    ...
+    FormsModule,
+    ...
+  ],
+  ...
+})
+export class AppModule { }
+
+58. Kemudian membuat List Daftar Alamat Otomatis Diperbarui. Dialog akan ditutup otomatis oleh perintah **this.dialogRef.close(true);**. Untuk membuat data secara otomatis diperbarui ketika terdapat pembaruan data, buka file **app.component.ts**.
+
+59. Selanjutnya menampilkan Data yang akan disimpan yaitu sesuaiakan trigger pada tombol yang membuka dialog detail data pada file **app.component.html**.
+
+60. Dan buka file **app.component.ts**. Data:item pada object dialogRef akan mengirimkan data item ke komponen dialog detail data.
+
+61. Selanjutnya buka file **detail-alamat.component.ts**.
+ 
+62. Kemudian buka file **detail-alamat.component.html**. {{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data.
+
+63. Kemudian memperbarui Data, pertama membuka file **app.component.html** dan pastikan tombol Edit Data sudah memuat perintah untuk membuka dialog, dilengkapi dengan parameter item (editAlamat(item)).
+
+64. Kedua menyesuaikan kode pada **app.component.ts** untuk menampilkan dialog formulir. 
+
+65. Ketiga menyesuaikan file **tambah-alamat.component.ts**.
+
+66. Keempat menambahkan data baru atau memperbarui data yang sudah ada disesuaikan pada kode pada **app.component.ts**.
+
+Kondisional if(data.id == undefined) pada fungsi simpan(data) adalah untuk membedakan fungsi tambah baru atau pembaruan data. Jika variabel data tidak memiliki atribut id maka berarti formulir tersebut adalah formulir baru. 
+
+67. Kemudian menghapus Data, untuk menambahka fungsi penghapusan data dan melakukan modifikasi di **app.component.ts**.
+
+68. Pastikan perintah hapus pada tombol sudah dilengkapi dengan paramter id data di mat menu Delete.
+ <button mat-menu-item (click)="konfirmasiHapus(item.id)">Delete</button>
+
+69. Mendistribusikan Aplikasi ke Website dengan memasukan perintah ini di cmd **ng build --base-href ./**
