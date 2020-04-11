@@ -39,8 +39,11 @@ Ini gambar tampilan runnya.
 ![7](https://user-images.githubusercontent.com/62319020/79033308-691e4d00-7bd7-11ea-8c6e-e42a26a612be.JPG)
 
 8. Selanjutnya membuat Desain User Interface (UI). Tampilan desainnya ada tambah alamat, detail, edit, dan hapus.
-Tambah Alamat untuk membuat alamat baru kemudian sistem membuka dialog yang berisi formulir data alamat.
-Menu detail untuk membuka dialog detail alamat, menu Edit untuk membuka dialog edit data, dan menu delete untuk membuka dialog konfirmasi penghapusan data. Pertama,kita akan tambahkan tombol Buat Alamat yang diletakkan pada sisi kanan Toolbar dengan menambahkan CSS pada file **app.component.css**.
+
+![8](https://user-images.githubusercontent.com/62319020/79033446-9dded400-7bd8-11ea-98ce-61d0946fa35e.png)
+
+Dan menambahkan tombol Buat Alamat yang diletakkan pada sisi kanan Toolbar dengan menambahkan CSS pada file **app.component.css**.
+
 .spacer {
 	flex-grow: 1;
 }
@@ -71,12 +74,15 @@ Setelah kita menambahkan menu pada list, kita tambahkan kode HTML pada file **ap
 ![15](https://user-images.githubusercontent.com/62319020/79006583-a8bb4980-7b83-11ea-9799-eb9b144afb57.JPG)
 
 16. Selanjutnya membuat Dialog Penambahan Alamat, Seperti gambar dibawah.
-![16](https://user-images.githubusercontent.com/62319020/79006587-ab1da380-7b83-11ea-8e50-72eeb83373b6.png)
+
+![16](https://user-images.githubusercontent.com/62319020/79033510-fada8a00-7bd8-11ea-8712-3ca91857d79a.png)
 
 17. Untuk menambahkan dialog, pertama tambahkan modul MatDialog, MatFormField, dan MatInput pada **app.module.ts**.
 ![17](https://user-images.githubusercontent.com/62319020/79006590-ace76700-7b83-11ea-8d03-48cd3aa6b659.JPG)
 
-18. Kemudian membuat component baru untuk membuat desain dialog, melalui terminal yaitu **ng generate component tambah-alamat**
+18. Kemudian membuat component baru untuk membuat desain dialog, melalui terminal yaitu
+
+ **ng generate component tambah-alamat**
 
 19. Jika sudah membuat component baru dan mengarah pada project angular akan membuat beberapa file secara otomatis seperti gambar berikut.
 ![19](https://user-images.githubusercontent.com/62319020/79006594-aeb12a80-7b83-11ea-9164-66100bfe0fa1.JPG)
