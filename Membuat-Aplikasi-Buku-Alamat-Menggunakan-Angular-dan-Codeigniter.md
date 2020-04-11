@@ -91,6 +91,7 @@ Setelah kita menambahkan menu pada list, kita tambahkan kode HTML pada file **ap
 ![20](https://user-images.githubusercontent.com/62319020/79006597-b07aee00-7b83-11ea-8f6b-53ca70c2ee67.JPG)
 
 21. Karena komponen baru tersebut akan ditampilkan sebagai Dialog maka kita perlu menambahkan komponen di atribut EntryComponents yang ada pada **app.module.ts**.
+
  @NgModule({
  ...
  entryComponents:[
@@ -119,6 +120,7 @@ Setelah kita menambahkan menu pada list, kita tambahkan kode HTML pada file **ap
 ![28](https://user-images.githubusercontent.com/62319020/79006760-0ea7d100-7b84-11ea-9c66-76eab8969a95.JPG)
 
 29. Kemudian panggil fungsi detailAlamat() melalui tombol DETAIL pada list menu berikut :
+
  <mat-menu #menu="matMenu">
             <button mat-menu-item (click)="detailAlamat()">Detail</button>
             <button mat-menu-item>Edit</button>
@@ -146,6 +148,7 @@ Setelah kita menambahkan menu pada list, kita tambahkan kode HTML pada file **ap
   {
     	this.dialogRef.close(true);
   }
+
 Kondisional if(result == 'true') pada tahap ini adalah untuk mengeksekusi jika pengguna menyetujui konfirmasi penghapusan. Buka console (Ctrl+Shift+i) pada browser untuk memastikan bahwa semua berjalan benar.
 
 35. Selanjutnya membuat Dialog Edit Data. Dialog Edit Data prinsipnya sama dengan membuat dialog data baru, oleh sebab itu kita akan memanfaatkan desain UI membuat data baru untuk keperluan edit data.
@@ -166,6 +169,7 @@ Kondisional if(result == 'true') pada tahap ini adalah untuk mengeksekusi jika p
 ![41](https://user-images.githubusercontent.com/62319020/79006805-20897400-7b84-11ea-83c7-cc51487470dd.JPG)
 
 42. Keempat membuat fungsi pada **api.service.ts**. dengan kode ini 
+
  ...
   export class ApiService {
   constructor(private http: HttpClient) { }
@@ -200,6 +204,7 @@ Terdapat 3 bagian kode yang harus ditambahkan pada file **app.component.ts**. Ko
 ![49](https://user-images.githubusercontent.com/62319020/79006872-40209c80-7b84-11ea-8496-e99e97f6fc2a.JPG)
 
 50. Kedua, Update file **app.component.ts**.
+
  //Sebelum
   getData()
   {
@@ -237,6 +242,7 @@ Terdapat fungsi simpan(data)yang akan mengirimkan data ke server dengan metode P
 ![56](https://user-images.githubusercontent.com/62319020/79006913-4dd62200-7b84-11ea-9456-14f698407ecb.JPG)
 
 57. Selanjutnya menambahkan modul Form pada **app.module.ts**.
+
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 ...
 .
@@ -286,6 +292,7 @@ Kondisional if(data.id == undefined) pada fungsi simpan(data) adalah untuk membe
 ![67](https://user-images.githubusercontent.com/62319020/79006973-69412d00-7b84-11ea-9a08-747ef688cf34.JPG)
 
 68. Pastikan perintah hapus pada tombol sudah dilengkapi dengan paramter id data di mat menu Delete.
+
  <button mat-menu-item (click)="konfirmasiHapus(item.id)">Delete</button>
 
 69. Mendistribusikan Aplikasi ke Website dengan memasukan perintah ini di cmd **ng build --base-href ./**
