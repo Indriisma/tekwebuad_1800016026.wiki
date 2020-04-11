@@ -35,7 +35,8 @@
 </mat-toolbar>
 ![](img/md_component_toolbar.png)
 Ini gambar tampilan runnya.
-![7](https://user-images.githubusercontent.com/62319020/79006536-96d9a680-7b83-11ea-9fba-51f05eb2ecdf.JPG)
+
+![7](https://user-images.githubusercontent.com/62319020/79033308-691e4d00-7bd7-11ea-8c6e-e42a26a612be.JPG)
 
 8. Selanjutnya membuat Desain User Interface (UI). Tampilan desainnya ada tambah alamat, detail, edit, dan hapus.
 Tambah Alamat untuk membuat alamat baru kemudian sistem membuka dialog yang berisi formulir data alamat.
