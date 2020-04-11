@@ -57,7 +57,9 @@ Menu detail untuk membuka dialog detail alamat, menu Edit untuk membuka dialog e
 12. Membuat desain card pada **app.component.html**. Kemudian kita mencari gambar lalu simpan di folder src/assets dengan diberi nama avatar.png supaya gambar tersebut muncul sebagai avatar pada list yang akan dibuat.
 ![12](https://user-images.githubusercontent.com/62319020/79006570-a0630e80-7b83-11ea-982c-3e7866f5f485.JPG)
 
-13. Kemudian menambahkan CSS pada **app.component.css**. CSS .container akan membuat tampilan card yang memiliki batas 100px di kanan dan kiri serta batas 50px di atas dan bawah. Perintah yang dimasukkan ke **app.component.css** yaitu .container{
+13. Kemudian menambahkan CSS pada **app.component.css**. CSS .container akan membuat tampilan card yang memiliki batas 100px di kanan dan kiri serta batas 50px di atas dan bawah. Perintah yang dimasukkan ke **app.component.css** yaitu : 
+
+ .container{
 padding: 50px 100px 50px 100px;
 }
 
